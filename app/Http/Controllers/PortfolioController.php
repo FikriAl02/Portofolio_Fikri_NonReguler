@@ -11,7 +11,11 @@ class PortfolioController extends Controller
         $profile = Profile::with([
             'educations', 'experiences', 'skills',
             'achievements', 'projects.skills', 'socialLinks',
-        ])->firstOrFail();
+        ])->first();
+
+        if (! $profile) {
+            return response('Database berhasil terhubung, tetapi data profil belum diisi.', 200);
+        }
 
         return view('portfolio', compact('profile'));
     }
